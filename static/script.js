@@ -221,3 +221,20 @@ function setExample(text) {
     document.getElementById('textInput').value = text;
     performCalculation();
 }
+
+// Keyboard shortcuts
+document.addEventListener('keydown', function(e) {
+    // Ctrl/Cmd + Enter to calculate
+    if ((e.ctrlKey || e.metaKey) && e.key === 'Enter') {
+        performCalculation();
+    }
+    // Escape to clear
+    if (e.key === 'Escape') {
+        clearInput();
+    }
+    // Ctrl/Cmd + M to toggle microphone
+    if ((e.ctrlKey || e.metaKey) && e.key === 'm') {
+        e.preventDefault();
+        toggleVoiceInput();
+    }
+});
