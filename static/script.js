@@ -13,6 +13,7 @@ document.addEventListener('DOMContentLoaded', function() {
     document.getElementById('calculateBtn').addEventListener('click', performCalculation);
     document.getElementById('clearBtn').addEventListener('click', clearInput);
     document.getElementById('clearHistoryBtn').addEventListener('click', clearHistory);
+    document.getElementById('copyBtn').addEventListener('click', copyResult);
     document.getElementById('textInput').addEventListener('keypress', function(e) {
         if (e.key === 'Enter') {
             performCalculation();
@@ -102,6 +103,9 @@ async function performCalculation() {
             document.getElementById('expressionDisplay').textContent = data.expression;
             document.getElementById('resultDisplay').textContent = data.result;
             
+            // Show copy button
+            document.getElementById('copyBtn').style.display = 'flex';
+            
             // Show success message
             showStatus('✓ Calculation successful!', 'success');
             
@@ -138,6 +142,28 @@ function clearInput() {
     document.getElementById('resultDisplay').textContent = '0';
     document.getElementById('statusMessage').textContent = '';
     document.getElementById('statusMessage').className = 'status-message';
+    document.getElementById('copyBtn').style.display = 'none';
+}
+
+// Copy result to clipboard
+function copyResult() {
+    const result = document.getElementById('resultDisplay').textContent;
+    
+    if (result && result !== '0') {
+        navigator.clipboard.writeText(result).then(() => {
+            const copyBtn = document.getElementById('copyBtn');
+            copyBtn.classList.add('copied');
+            copyBtn.innerHTML = '<i class="fas fa-check"></i>';
+            showStatus('✓ Result copied to clipboard!', 'success');
+            
+            setTimeout(() => {
+                copyBtn.classList.remove('copied');
+                copyBtn.innerHTML = '<i class="fas fa-copy"></i>';
+            }, 2000);
+        }).catch(err => {
+            showStatus('Failed to copy to clipboard', 'error');
+        });
+    }
 }
 
 // Show status message
