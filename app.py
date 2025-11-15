@@ -8,6 +8,7 @@ import re
 import os
 
 app = Flask(__name__)
+app.config['JSON_SORT_KEYS'] = False
 
 def parse_expression(text):
     """
@@ -191,15 +192,22 @@ if __name__ == '__main__':
     os.makedirs('templates', exist_ok=True)
     os.makedirs('static', exist_ok=True)
     
+    # Get configuration from environment or use defaults
+    debug_mode = os.getenv('FLASK_DEBUG', 'True') == 'True'
+    host = os.getenv('FLASK_HOST', '0.0.0.0')
+    port = int(os.getenv('FLASK_PORT', 5000))
+    
     print("\n" + "="*60)
     print("🎨 AI-Powered Voice Calculator - Web Interface")
     print("="*60)
     print("\n✨ Server starting...")
-    print("🌐 Open your browser and go to: http://localhost:5000")
+    print(f"🌐 Open your browser and go to: http://localhost:{port}")
     print("\n💡 Features:")
     print("   - Click the microphone button to speak")
     print("   - Or type your calculation")
     print("   - Beautiful colorful interface")
+    print("   - Copy results to clipboard")
+    print("   - Keyboard shortcuts support")
     print("\n⚠️  Press Ctrl+C to stop the server\n")
     
-    app.run(debug=True, host='0.0.0.0', port=5000)
+    app.run(debug=debug_mode, host=host, port=port)
