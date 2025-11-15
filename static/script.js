@@ -117,6 +117,13 @@ async function performCalculation() {
             showStatus('❌ ' + data.message, 'error');
             document.getElementById('expressionDisplay').textContent = 'Error - Try examples below';
             document.getElementById('resultDisplay').textContent = '0';
+            
+            // Add shake animation on error
+            const inputElement = document.getElementById('textInput');
+            inputElement.classList.add('shake');
+            setTimeout(() => {
+                inputElement.classList.remove('shake');
+            }, 500);
         }
     } catch (error) {
         showStatus('Connection error. Please try again.', 'error');
@@ -139,10 +146,16 @@ function showStatus(message, type) {
     statusElement.textContent = message;
     statusElement.className = 'status-message ' + type;
     
+    // Add slide-in animation
+    statusElement.style.animation = 'slideInRight 0.3s ease-out';
+    
     // Auto-hide after 5 seconds
     setTimeout(() => {
-        statusElement.textContent = '';
-        statusElement.className = 'status-message';
+        statusElement.style.animation = 'fadeOut 0.3s ease-out';
+        setTimeout(() => {
+            statusElement.textContent = '';
+            statusElement.className = 'status-message';
+        }, 300);
     }, 5000);
 }
 
